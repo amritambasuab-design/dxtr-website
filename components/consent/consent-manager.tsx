@@ -55,8 +55,11 @@ export function ConsentManager() {
 
   return (
     <>
-      {consent === null ? (
+      {/* Rendered in the server HTML too (consent undefined), so it paints with the page;
+          the pre-paint script hides it for visitors who have already chosen. */}
+      {consent === null || consent === undefined ? (
         <section
+          data-consent-banner=""
           aria-labelledby={bannerTitleId}
           data-tone="dark"
           className="fixed inset-x-3 bottom-3 z-50 rounded-lg border border-line p-5 shadow-lg sm:inset-x-auto sm:right-5 sm:bottom-5 sm:max-w-[34rem] md:p-6"

@@ -1,0 +1,22 @@
+/** Pages covered by the smoke and accessibility tests. */
+export const routes = [
+  "/",
+  "/services",
+  "/services/market-entry",
+  "/services/legal-and-ip",
+  "/india-entry-journey",
+  "/who-we-serve",
+  "/insights",
+  "/insights/demo-questions-before-entering-india",
+  "/insights/category/market-entry",
+  "/about",
+  "/careers",
+  "/careers/demo-talent-partner",
+  "/contact",
+  "/book-a-consultation",
+  "/privacy",
+  "/cookies",
+  "/terms",
+  "/disclaimer",
+  "/accessibility",
+];

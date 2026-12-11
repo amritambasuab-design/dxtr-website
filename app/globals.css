@@ -308,3 +308,41 @@
     text-underline-offset: 4px;
   }
 }
+
+/* Server-rendered cookie banner: shown only when the pre-paint script finds no choice. */
+html:not([data-consent="pending"]) [data-consent-banner] {
+  display: none;
+}
+
+/* ---------- Motion without JavaScript ---------- */
+
+/* Scroll-driven reveal (components/ui/reveal.tsx). */
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--reveal-delay, 0) * 100%) entry
+        calc(70% + var(--reveal-delay, 0) * 100%);
+    }
+  }
+}
+
+/* Items that fade and rise in when they are added to the page (navigator results). */
+@media (prefers-reduced-motion: no-preference) {
+  .enter-rise {
+    transition:
+      opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    @starting-style {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}

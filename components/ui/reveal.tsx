@@ -1,37 +1,24 @@
-"use client";
-
-import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import type { CSSProperties, ReactNode } from "react";
+import { cn } from "@/lib/cn";
 
 type RevealProps = {
   children: ReactNode;
-  /** Seconds. Use small steps (0.06) for staggered groups. */
+  /** Stagger step, 0 to 1. Use small steps (0.06) for staggered groups. */
   delay?: number;
   className?: string;
   as?: "div" | "li" | "section";
 };
 
 /**
- * Subtle fade-and-rise on first scroll into view.
- * Never wrap above-the-fold hero text in this: it would delay the LCP paint.
- * With prefers-reduced-motion the content renders static.
+ * Subtle fade-and-rise as the element scrolls into view, done in CSS with a
+ * scroll-driven animation (see .reveal in globals.css): no JavaScript, nothing to
+ * hydrate. Browsers without scroll-driven animations, and people who prefer reduced
+ * motion, see the content static. Never use it on above-the-fold hero text.
  */
-export function Reveal({ children, delay = 0, className, as = "div" }: RevealProps) {
-  const reduce = useReducedMotion();
-  if (reduce) {
-    const Tag = as;
-    return <Tag className={className}>{children}</Tag>;
-  }
-  const MotionTag = motion[as];
+export function Reveal({ children, delay = 0, className, as: Tag = "div" }: RevealProps) {
   return (
-    <MotionTag
-      className={className}
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] }}
-    >
+    <Tag className={cn("reveal", className)} style={{ "--reveal-delay": delay } as CSSProperties}>
       {children}
-    </MotionTag>
+    </Tag>
   );
 }

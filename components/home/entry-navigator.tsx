@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import { ArrowRight, RotateCcw } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ServiceIcon } from "@/components/service-icon";
 import { buttonClasses } from "@/components/ui/button";
 import type { home, navigatorRules as Rules } from "@/content/home";
@@ -28,7 +27,6 @@ type Props = {
 export function EntryNavigator({ copy, rules, services }: Props) {
   const [stage, setStage] = useState<StageId | null>(null);
   const [needs, setNeeds] = useState<NeedId[]>([]);
-  const reduce = useReducedMotion();
   const id = useId();
 
   const results = useMemo(() => {
@@ -139,36 +137,29 @@ export function EntryNavigator({ copy, rules, services }: Props) {
           ) : (
             <>
               <ol className="mt-6 flex flex-col">
-                <AnimatePresence initial={false} mode="popLayout">
-                  {results.map((r, i) => (
-                    <motion.li
-                      key={r.slug}
-                      layout={!reduce}
-                      initial={reduce ? false : { opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={reduce ? undefined : { opacity: 0 }}
-                      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                      className="relative border-t border-line py-4 pl-10 first:border-t-0"
+                {results.map((r, i) => (
+                  <li
+                    key={r.slug}
+                    className="enter-rise relative border-t border-line py-4 pl-10 first:border-t-0"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-4 left-0 grid size-7 place-items-center rounded-full border border-accent-ink text-2xs font-medium text-accent-ink tabular-nums"
                     >
-                      <span
-                        aria-hidden="true"
-                        className="absolute top-4 left-0 grid size-7 place-items-center rounded-full border border-accent-ink text-2xs font-medium text-accent-ink tabular-nums"
-                      >
-                        {i + 1}
+                      {i + 1}
+                    </span>
+                    <Link
+                      href={`/services/${r.slug}`}
+                      className="group inline-flex items-center gap-2 font-medium"
+                    >
+                      <ServiceIcon name={r.icon} className="size-4 text-accent-ink" />
+                      <span className="underline decoration-line-strong underline-offset-4 group-hover:decoration-accent-ink">
+                        {r.name}
                       </span>
-                      <Link
-                        href={`/services/${r.slug}`}
-                        className="group inline-flex items-center gap-2 font-medium"
-                      >
-                        <ServiceIcon name={r.icon} className="size-4 text-accent-ink" />
-                        <span className="underline decoration-line-strong underline-offset-4 group-hover:decoration-accent-ink">
-                          {r.name}
-                        </span>
-                      </Link>
-                      <p className="mt-1 text-xs text-muted">{r.reason}</p>
-                    </motion.li>
-                  ))}
-                </AnimatePresence>
+                    </Link>
+                    <p className="mt-1 text-xs text-muted">{r.reason}</p>
+                  </li>
+                ))}
               </ol>
               <p className="mt-6 border-t border-line pt-4 text-xs text-muted">{copy.resultNote}</p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

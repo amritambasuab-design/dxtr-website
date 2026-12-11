@@ -100,8 +100,9 @@ export function JourneyScroll({ stages, labels }: { stages: JourneyStageView[]; 
             className="scroll-mt-28 border-t border-line-strong py-12 first:border-t-0 first:pt-0 md:py-16"
           >
             <motion.div
-              initial={reduce ? false : { opacity: 0.35, y: 24 }}
-              whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
+              // Movement only: text stays at full opacity so contrast never drops.
+              initial={reduce ? false : { y: 32 }}
+              whileInView={reduce ? undefined : { y: 0 }}
               viewport={{ once: true, margin: "-20% 0px" }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >

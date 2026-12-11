@@ -35,23 +35,23 @@ export default function ContactPage() {
               {copy.details.title}
             </h2>
             <dl className="flex flex-col gap-4">
-              <div className="flex gap-3">
-                <Mail aria-hidden="true" className="mt-1 size-4 text-accent-ink" />
-                <div>
-                  <dt className="text-xs text-muted">{copy.details.email}</dt>
-                  <dd>
-                    <PlaceholderText text={footer.contact.email} />
-                  </dd>
-                </div>
+              <div>
+                <dt className="flex items-center gap-2 text-xs text-muted">
+                  <Mail aria-hidden="true" className="size-4 text-accent-ink" />
+                  {copy.details.email}
+                </dt>
+                <dd className="mt-1 pl-6">
+                  <PlaceholderText text={footer.contact.email} />
+                </dd>
               </div>
-              <div className="flex gap-3">
-                <Phone aria-hidden="true" className="mt-1 size-4 text-accent-ink" />
-                <div>
-                  <dt className="text-xs text-muted">{copy.details.phone}</dt>
-                  <dd>
-                    <PlaceholderText text={footer.contact.phone} />
-                  </dd>
-                </div>
+              <div>
+                <dt className="flex items-center gap-2 text-xs text-muted">
+                  <Phone aria-hidden="true" className="size-4 text-accent-ink" />
+                  {copy.details.phone}
+                </dt>
+                <dd className="mt-1 pl-6">
+                  <PlaceholderText text={footer.contact.phone} />
+                </dd>
               </div>
             </dl>
             <div>

@@ -13,7 +13,7 @@ export function Logo({ className }: { className?: string }) {
         <circle cx="12" cy="12" r="4" fill="var(--accent-ink)" />
       </svg>
       <span className="flex items-baseline gap-1.5">
-        <span className="text-lg font-semibold tracking-[0.12em]">DXTR</span>
+        <span className="text-lg font-semibold tracking-[0.12em]">DXTR</span>{" "}
         <span className="text-xs tracking-[0.08em] text-muted uppercase">Solutions</span>
       </span>
     </span>

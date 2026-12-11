@@ -1,25 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-
-const routes = [
-  "/",
-  "/services",
-  "/services/market-entry",
-  "/services/legal-and-ip",
-  "/india-entry-journey",
-  "/who-we-serve",
-  "/insights",
-  "/insights/demo-questions-before-entering-india",
-  "/insights/category/market-entry",
-  "/about",
-  "/careers",
-  "/contact",
-  "/book-a-consultation",
-  "/privacy",
-  "/cookies",
-  "/terms",
-  "/disclaimer",
-  "/accessibility",
-];
+import { routes } from "./routes";
 
 function trackErrors(page: Page) {
   const errors: string[] = [];
@@ -217,5 +197,39 @@ test.describe("content and SEO", () => {
     expect(h["content-security-policy"]).toContain("default-src 'self'");
     expect(h["x-content-type-options"]).toBe("nosniff");
     expect(h["x-frame-options"]).toBe("DENY");
+  });
+});
+
+test.describe("cookie banner before hydration", () => {
+  test("is in the first paint for new visitors and absent for returning ones", async ({
+    browser,
+    baseURL,
+  }) => {
+    // JavaScript off except the inline pre-paint script is not possible, so check the
+    // server HTML plus the attribute the script sets, before React hydrates.
+    const fresh = await browser.newContext();
+    const p1 = await fresh.newPage();
+    await p1.goto("/contact", { waitUntil: "commit" });
+    await p1.waitForSelector("[data-consent-banner]", { state: "attached" });
+    expect(await p1.getAttribute("html", "data-consent")).toBe("pending");
+    await fresh.close();
+
+    const returning = await browser.newContext();
+    await returning.addCookies([
+      { name: "dxtr_consent", value: "2026-12-draft-1|0|1800000000", url: baseURL! },
+    ]);
+    const p2 = await returning.newPage();
+    await p2.goto("/contact");
+    expect(await p2.getAttribute("html", "data-consent")).toBe("set");
+    await expect(p2.locator("[data-consent-banner]")).toHaveCount(0);
+    await returning.close();
+  });
+
+  test("stays hidden without JavaScript", async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false });
+    const page = await ctx.newPage();
+    await page.goto("/");
+    await expect(page.locator("[data-consent-banner]")).toBeHidden();
+    await ctx.close();
   });
 });

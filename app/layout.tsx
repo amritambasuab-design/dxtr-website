@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { ConsentManager } from "@/components/consent/consent-manager";
+import { consentCopy } from "@/content/consent";
+import { consentScript } from "@/lib/consent/pre-paint";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -33,9 +35,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-GB" data-accent={site.accent} className={fontVariables}>
+    <html
+      lang="en-GB"
+      data-accent={site.accent}
+      className={fontVariables}
+      // consentScript sets data-consent before hydration.
+      suppressHydrationWarning
+    >
       <head>
         <style>{paletteCss()}</style>
+        <script dangerouslySetInnerHTML={{ __html: consentScript(consentCopy.version) }} />
       </head>
       <body className="flex min-h-dvh flex-col">
         <a
