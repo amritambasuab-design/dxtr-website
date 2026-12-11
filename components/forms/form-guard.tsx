@@ -1,12 +1,22 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
 import { HONEYPOT_FIELD, SOURCE_FIELD, STARTED_AT_FIELD } from "@/lib/forms/fields";
 
 // Time the page's scripts loaded. 0 on the server, so hydration never mismatches.
 const loadedAt = typeof window === "undefined" ? 0 : Date.now();
 const noopSubscribe = () => () => {};
+
+// Client-side navigations use the History API; Next.js dispatches popstate only for
+// back/forward, so also poll cheaply on focus-in, which happens before any submit.
+function subscribeToNavigation(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  document.addEventListener("focusin", onChange);
+  return () => {
+    window.removeEventListener("popstate", onChange);
+    document.removeEventListener("focusin", onChange);
+  };
+}
 
 /**
  * Hidden fields every public form carries:
@@ -15,7 +25,13 @@ const noopSubscribe = () => () => {};
  * - the page the form was sent from.
  */
 export function FormGuard() {
-  const pathname = usePathname();
+  // Read from the browser, not usePathname(): on dynamic routes usePathname makes the
+  // whole page (header and footer included) wait for the request when prerendering.
+  const pathname = useSyncExternalStore(
+    subscribeToNavigation,
+    () => window.location.pathname,
+    () => "",
+  );
   const startedAt = useSyncExternalStore(
     noopSubscribe,
     () => loadedAt,
