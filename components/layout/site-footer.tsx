@@ -23,7 +23,7 @@ export function SiteFooter() {
       <LineGrid className="text-white/[0.05]" size={64} />
       <div className="relative container-page pt-section-sm pb-10">
         <div className="grid-page gap-y-12">
-          <div className="col-span-4 md:col-span-8 lg:col-span-5">
+          <div className="col-span-4 md:col-span-8 lg:col-span-4">
             <Logo />
             <p className="mt-6 max-w-sm text-muted">{footer.blurb}</p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -52,7 +52,7 @@ export function SiteFooter() {
 
           <nav
             aria-label="Services"
-            className="col-span-4 md:col-span-4 lg:col-span-3 lg:col-start-7"
+            className="col-span-4 md:col-span-4 lg:col-span-3 lg:col-start-6"
           >
             <h2 className="eyebrow text-accent-ink">Services</h2>
             <ul className="mt-5 flex flex-col gap-2.5 text-xs">
@@ -78,7 +78,7 @@ export function SiteFooter() {
             <nav
               key={col.title}
               aria-label={col.title}
-              className="col-span-2 md:col-span-2 lg:col-span-2"
+              className="col-span-2 md:col-span-2 lg:col-span-2 lg:pl-4"
             >
               <h2 className="eyebrow text-accent-ink">{col.title}</h2>
               <ul className="mt-5 flex flex-col gap-2.5 text-xs">
