@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { ImageIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 
@@ -19,6 +19,23 @@ export function Placeholder({ children, className }: { children: ReactNode; clas
   );
 }
 
+// "[NAME]" or "[NAME: detail]", allowing one nested "[NAME]" inside the detail.
+const INLINE = /\[[A-Z][A-Z \-/]*(?::(?:[^[\]]|\[[^\]]*\])*)?\]/g;
+
+/** Renders text with any inline "[PLACEHOLDER]" tokens highlighted. */
+export function PlaceholderText({ text }: { text: string }) {
+  const parts: ReactNode[] = [];
+  let last = 0;
+  for (const m of text.matchAll(INLINE)) {
+    const i = m.index ?? 0;
+    if (i > last) parts.push(text.slice(last, i));
+    parts.push(<Placeholder key={i}>{m[0]}</Placeholder>);
+    last = i + m[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return <>{parts}</>;
+}
+
 /** True for strings written as placeholders: "[SOMETHING: ...]". */
 export function isPlaceholder(value: string): boolean {
   return /^\[[A-Z][A-Z \-/]*(:.*)?\]$/.test(value.trim());
@@ -37,6 +54,7 @@ type ImageSlotProps = {
  * fine line pattern until the client supplies the image.
  */
 export function ImageSlot({ label, ratio = "4/3", className, tone = "light" }: ImageSlotProps) {
+  const patternId = `slot${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   return (
     <figure
       role="img"
@@ -52,7 +70,7 @@ export function ImageSlot({ label, ratio = "4/3", className, tone = "light" }: I
     >
       <svg aria-hidden="true" className="absolute inset-0 size-full opacity-60">
         <defs>
-          <pattern id="slot-lines" width="14" height="14" patternUnits="userSpaceOnUse">
+          <pattern id={patternId} width="14" height="14" patternUnits="userSpaceOnUse">
             <path
               d="M0 14L14 0"
               stroke={tone === "light" ? "var(--stone-300)" : "var(--ink-600)"}
@@ -60,7 +78,7 @@ export function ImageSlot({ label, ratio = "4/3", className, tone = "light" }: I
             />
           </pattern>
         </defs>
-        <rect width="100%" height="100%" fill="url(#slot-lines)" />
+        <rect width="100%" height="100%" fill={`url(#${patternId})`} />
       </svg>
       <figcaption
         className={cn(
