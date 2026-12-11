@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+/*
+ * DXTR design tokens
+ * ------------------
+ * 1. Primitive colours (--ink-950, --amber-400 ...) are emitted from lib/design/tokens.ts.
+ * 2. Semantic tokens below map primitives to roles (surface, fg, border, accent).
+ *    They switch with [data-tone] (light/dark sections) and [data-accent] (amber/teal).
+ * 3. Tailwind utilities read the semantic tokens through @theme inline.
+ * Components use semantic utilities only (bg-surface, text-fg, text-muted, bg-accent ...).
+ */
+
+/* ---------- Semantic tokens: tone ---------- */
+:root,
+[data-tone="light"] {
+  --surface: var(--stone-paper);
+  --surface-alt: var(--stone-50);
+  --surface-raised: #ffffff;
+  --fg: var(--ink-950);
+  --fg-muted: var(--stone-600);
+  --border: var(--stone-200); /* decorative dividers only */
+  --border-strong: var(--stone-500); /* control boundaries: meets 3:1 (WCAG 1.4.11) */
+  --error: var(--feedback-error);
+  --success: var(--feedback-success);
+  color-scheme: light;
+}
+
+[data-tone="dark"] {
+  --surface: var(--ink-950);
+  --surface-alt: var(--ink-900);
+  --surface-raised: var(--ink-800);
+  --fg: var(--stone-paper);
+  --fg-muted: var(--ink-300);
+  --border: rgb(255 255 255 / 0.14);
+  --border-strong: rgb(255 255 255 / 0.45);
+  --error: var(--feedback-errorDark);
+  --success: var(--feedback-successDark);
+  color-scheme: dark;
+}
+
+/* ---------- Semantic tokens: accent ---------- */
+:root,
+[data-accent="amber"] {
+  --accent: var(--amber-400);
+  --accent-hover: var(--amber-500);
+  --accent-fg: var(--ink-950);
+  --accent-soft: var(--amber-100);
+  --accent-ink-light: var(--amber-700);
+  --accent-ink-dark: var(--amber-300);
+}
+
+[data-accent="teal"] {
+  --accent: var(--teal-600);
+  --accent-hover: var(--teal-700);
+  --accent-fg: #ffffff;
+  --accent-soft: var(--teal-100);
+  --accent-ink-light: var(--teal-700);
+  --accent-ink-dark: var(--teal-300);
+}
+
+/* Accent used as text or line colour: depends on both tone and accent. */
+:root,
+[data-accent],
+[data-tone="light"] {
+  --accent-ink: var(--accent-ink-light);
+}
+[data-tone="dark"],
+[data-tone="dark"] [data-accent] {
+  --accent-ink: var(--accent-ink-dark);
+}
+
+/* ---------- Tailwind theme ---------- */
+@theme {
+  --color-*: initial;
+}
+
+@theme inline {
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-raised: var(--surface-raised);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-error: var(--error);
+  --color-success: var(--success);
+  /* Fixed brand colours, for places that must not switch with tone */
+  --color-ink: var(--ink-950);
+  --color-ink-900: var(--ink-900);
+  --color-ink-800: var(--ink-800);
+  --color-paper: var(--stone-paper);
+
+  --font-display: var(--font-instrument-serif), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "Cascadia Mono", monospace;
+}
+
+@theme {
+  /*
+   * Type scale: strict major third (1.25) on a 17px root.
+   * Display steps are fluid between two adjacent steps of the same scale.
+   */
+  --text-*: initial;
+  --text-2xs: 0.64rem;
+  --text-2xs--line-height: 1.4;
+  --text-xs: 0.8rem;
+  --text-xs--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.563rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 1.953rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl: clamp(1.953rem, 1.6rem + 1.2vw, 2.441rem);
+  --text-3xl--line-height: 1.15;
+  --text-3xl--letter-spacing: -0.01em;
+  --text-4xl: clamp(2.441rem, 1.9rem + 1.8vw, 3.052rem);
+  --text-4xl--line-height: 1.08;
+  --text-4xl--letter-spacing: -0.015em;
+  --text-5xl: clamp(2.441rem, 1.6rem + 3vw, 3.815rem);
+  --text-5xl--line-height: 1.04;
+  --text-5xl--letter-spacing: -0.02em;
+  --text-6xl: clamp(3.052rem, 2rem + 3.6vw, 4.768rem);
+  --text-6xl--line-height: 1;
+  --text-6xl--letter-spacing: -0.02em;
+  --text-7xl: clamp(3.052rem, 1.8rem + 5vw, 5.96rem);
+  --text-7xl--line-height: 0.98;
+  --text-7xl--letter-spacing: -0.025em;
+
+  --tracking-eyebrow: 0.14em;
+
+  /* Rhythm */
+  --spacing-section: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  --spacing-section-sm: clamp(3rem, 2rem + 4vw, 5.5rem);
+  --spacing-gutter: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
+  --container-page: 80rem;
+  --container-prose: 40rem;
+
+  /* Shape */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+
+  /* Elevation (navy-tinted, soft) */
+  --shadow-sm: 0 1px 2px rgb(10 18 36 / 0.06);
+  --shadow-md: 0 8px 24px -10px rgb(10 18 36 / 0.16);
+  --shadow-lg: 0 28px 60px -24px rgb(10 18 36 / 0.28);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --animate-draw: draw 2.4s var(--ease-out-expo) both;
+  --animate-drift: drift 18s linear infinite;
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: var(--dash, 1000);
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes drift {
+    to {
+      stroke-dashoffset: -400;
+    }
+  }
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    font-size: 106.25%; /* 17px root */
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--surface);
+    color: var(--fg);
+    font-family: var(--font-geist), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  }
+
+  [data-tone] {
+    background-color: var(--surface);
+    color: var(--fg);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---------- Utilities ---------- */
+@utility container-page {
+  width: 100%;
+  max-width: calc(var(--container-page) + 2 * var(--spacing-gutter));
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+@utility grid-page {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 1.25rem;
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.75rem;
+  }
+}
+
+@utility eyebrow {
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+@utility hairline {
+  height: 1px;
+  background: var(--border);
+}
