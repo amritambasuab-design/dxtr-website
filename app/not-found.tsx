@@ -8,7 +8,7 @@ import { errorCopy } from "@/content/errors";
 
 export const metadata: Metadata = {
   title: errorCopy.notFound.metaTitle,
-  robots: { index: false },
+  // Next.js adds noindex to 404 responses itself; declaring it here would duplicate the tag.
 };
 
 export default function NotFound() {
