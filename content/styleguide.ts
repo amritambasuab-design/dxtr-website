@@ -73,6 +73,10 @@ export const styleguide = {
       title: "Shape and elevation",
       lead: "Restrained radii and soft, navy-tinted shadows.",
     },
+    data: {
+      title: "Data layer",
+      lead: "Every Wix read, with its source: mock until WIX_CLIENT_ID is set, then wix. Below: the standard empty, error and loading states for Wix-backed sections.",
+    },
     motion: {
       title: "Motion",
       lead: "Fade and rise on scroll, smooth counters, tactile hovers. Everything is disabled under prefers-reduced-motion.",

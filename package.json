@@ -16,6 +16,13 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@wix/blog": "^1.0.759",
+    "@wix/data": "^1.0.557",
+    "@wix/email-subscriptions": "^1.0.44",
+    "@wix/forms": "^1.0.560",
+    "@wix/members": "^1.0.605",
+    "@wix/ricos": "^11.35.0",
+    "@wix/sdk": "^1.21.20",
     "clsx": "^2.1.1",
     "framer-motion": "^15.0.2",
     "lucide-react": "^1.90.0",

@@ -29,6 +29,7 @@ import {
   Textarea,
 } from "@/components/ui";
 import { Reveal } from "@/components/ui/reveal";
+import { DataLayerDemo } from "./data-layer";
 import { styleguide as copy } from "@/content/styleguide";
 import { cn } from "@/lib/cn";
 import { contrastRatio, grade } from "@/lib/design/contrast";
@@ -632,6 +633,10 @@ export default function StyleguidePage() {
             </div>
           ))}
         </div>
+      </SgBlock>
+
+      <SgBlock id="data" title={copy.sections.data.title} lead={copy.sections.data.lead}>
+        <DataLayerDemo />
       </SgBlock>
 
       <SgBlock id="motion" title={copy.sections.motion.title} lead={copy.sections.motion.lead}>

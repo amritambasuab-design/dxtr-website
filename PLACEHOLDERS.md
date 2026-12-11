@@ -30,6 +30,28 @@ every phase. Nothing below may ship as-is.
 | `[DEMO POST TITLE]`, `[AUTHOR NAME]` | /styleguide card demo | Replaced by Wix Blog data           |
 | `[PHOTO: ...]` image slots           | /styleguide           | Real photography to be commissioned |
 
+## Sample data (data layer phase)
+
+Shown only while `WIX_CLIENT_ID` is empty. Replaced automatically once Wix is connected.
+Demo blog posts are titled `[DEMO]`, carry a "not advice" notice and are set to `noindex`.
+
+| Placeholder                                                | Where used       | Replaced by                  |
+| ---------------------------------------------------------- | ---------------- | ---------------------------- |
+| `[DEMO]` posts (6), categories, tags                       | Insights pages   | Wix Blog                     |
+| `[AUTHOR TITLE]`                                           | Demo author      | Wix member profile           |
+| `[DEMO ROLE] ...`, `[CAREERS EMAIL]`                       | Careers          | `JobOpenings` collection     |
+| `[OFFICE NAME]`, `[CITY]`, `[ADDRESS LINE ...]`, `[PHONE]` | Contact, footer  | `OfficeLocations` collection |
+| `[PARTNER LOGO n]`, `[ACCREDITATION n]`                    | Home trust strip | `PartnerLogos` collection    |
+
+## Wix setup items to confirm
+
+| Item                                  | Notes                                                  |
+| ------------------------------------- | ------------------------------------------------------ |
+| API key location and permission names | See WIX_SETUP.md section 3                             |
+| Form ID location in the Wix dashboard | See WIX_SETUP.md section 5                             |
+| `services_of_interest` field type     | Must accept a list of values                           |
+| Webhook custom app                    | Confirm the headless site can subscribe to Blog events |
+
 ## Pages needing professional review before launch
 
 Listed now so it is not missed; the pages are built in Phase 4.
