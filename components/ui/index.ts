@@ -16,7 +16,13 @@ export {
 export { JourneyNode, JourneySteps } from "./journey-line";
 export { Container, Grid, Section, type Tone } from "./layout";
 export { ConnectionMap, LineGrid } from "./patterns";
-export { ImageSlot, Placeholder, PlaceholderText, isPlaceholder } from "./placeholder";
+export {
+  ImageSlot,
+  Placeholder,
+  PlaceholderText,
+  containsPlaceholder,
+  isPlaceholder,
+} from "./placeholder";
 export { Stat } from "./stat";
 export { EmptyState, ErrorState, Skeleton, SkeletonGrid } from "./states";
 export { Em, Eyebrow, Heading, Lead, SectionHeader } from "./typography";

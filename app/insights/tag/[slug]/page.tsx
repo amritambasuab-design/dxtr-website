@@ -59,7 +59,11 @@ export default async function TagPage({ params, searchParams }: PageProps<"/insi
         </Suspense>
         <div className="mt-12">
           <Suspense fallback={<SkeletonGrid count={6} label="Loading articles" />}>
-            <PostListing searchParams={searchParams} basePath={`/insights/tag/${slug}`} tagId={tag?.id} />
+            <PostListing
+              searchParams={searchParams}
+              basePath={`/insights/tag/${slug}`}
+              tagId={tag?.id}
+            />
           </Suspense>
         </div>
       </Section>

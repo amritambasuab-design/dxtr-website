@@ -63,7 +63,13 @@ export async function PostListing({
           <p id="featured-label" className="mb-4 eyebrow text-accent-ink">
             {copy.featured}
           </p>
-          <PostCard post={featured} categories={categories} variant="feature" headingLevel={2} priority />
+          <PostCard
+            post={featured}
+            categories={categories}
+            variant="feature"
+            headingLevel={2}
+            priority
+          />
         </section>
       ) : null}
 
@@ -82,7 +88,12 @@ export async function PostListing({
         <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {posts.map((p) => (
             <li key={p.id} className="flex">
-              <PostCard post={p} categories={categories} headingLevel={featured ? 3 : 2} className="w-full" />
+              <PostCard
+                post={p}
+                categories={categories}
+                headingLevel={featured ? 3 : 2}
+                className="w-full"
+              />
             </li>
           ))}
         </ul>
@@ -120,7 +131,11 @@ function Pagination({
       <ul className="flex flex-wrap items-center gap-2">
         <li>
           {page > 1 ? (
-            <Link href={href(page - 1)} rel="prev" className={cn(item, "border-line-strong hover:border-fg")}>
+            <Link
+              href={href(page - 1)}
+              rel="prev"
+              className={cn(item, "border-line-strong hover:border-fg")}
+            >
               <ChevronLeft aria-hidden="true" className="size-4" />
               {copy.pagination.previous}
             </Link>
@@ -143,7 +158,11 @@ function Pagination({
         ))}
         <li>
           {page < pageCount ? (
-            <Link href={href(page + 1)} rel="next" className={cn(item, "border-line-strong hover:border-fg")}>
+            <Link
+              href={href(page + 1)}
+              rel="next"
+              className={cn(item, "border-line-strong hover:border-fg")}
+            >
               {copy.pagination.next}
               <ChevronRight aria-hidden="true" className="size-4" />
             </Link>

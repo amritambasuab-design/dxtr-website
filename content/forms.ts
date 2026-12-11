@@ -93,3 +93,15 @@ export const formMessages = {
   newsletterSuccess: "Thank you. You are subscribed.",
   newsletterError: "We could not subscribe you just now. Please try again later.",
 } as const;
+
+/** Service page slug (as used in links like /book-a-consultation?services=...) to form option value. */
+export const serviceSlugToOption: Record<string, (typeof serviceOptions)[number]["value"]> = {
+  "strategy-consulting": "strategy",
+  "market-entry": "market-entry",
+  "workspace-and-infrastructure": "workspace",
+  "talent-and-hiring": "talent",
+  "technology-services": "technology",
+  "legal-and-ip": "legal-ip",
+  "accounting-and-tax": "accounting-tax",
+  "compliance-and-company-secretarial": "compliance",
+};

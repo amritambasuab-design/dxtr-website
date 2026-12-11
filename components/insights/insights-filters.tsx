@@ -35,9 +35,7 @@ export async function InsightsFilters({
                 aria-current={none ? "page" : undefined}
                 className={cn(
                   chip,
-                  none
-                    ? "border-fg bg-fg text-surface"
-                    : "border-line-strong hover:border-fg",
+                  none ? "border-fg bg-fg text-surface" : "border-line-strong hover:border-fg",
                 )}
               >
                 {copy.filters.all}
@@ -93,7 +91,10 @@ export async function InsightsFilters({
       </div>
 
       {tagList.length ? (
-        <nav aria-label={copy.filters.tags} className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+        <nav
+          aria-label={copy.filters.tags}
+          className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs"
+        >
           <span className="eyebrow text-muted">{copy.filters.tags}</span>
           {tagList.map((t) => (
             <Link

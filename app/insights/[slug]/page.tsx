@@ -37,7 +37,9 @@ export async function generateStaticParams() {
   return slugs.length ? slugs.map((slug) => ({ slug })) : [{ slug: PLACEHOLDER }];
 }
 
-export async function generateMetadata({ params }: PageProps<"/insights/[slug]">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/insights/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const res = await getPostBySlug(slug);
   const post = res.status === "ok" ? res.data : null;
@@ -84,19 +86,25 @@ export default async function PostPage({ params }: PageProps<"/insights/[slug]">
             <Breadcrumbs
               items={[
                 { name: "Insights", path: "/insights" },
-                ...(category ? [{ name: category.label, path: `/insights/category/${category.slug}` }] : []),
+                ...(category
+                  ? [{ name: category.label, path: `/insights/category/${category.slug}` }]
+                  : []),
                 { name: post.title, path: `/insights/${post.slug}` },
               ]}
             />
             <div className="mt-10 max-w-4xl md:mt-14">
               <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs tracking-wide text-muted uppercase">
                 {category ? (
-                  <Link href={`/insights/category/${category.slug}`} className="font-medium text-accent-ink hover:underline">
+                  <Link
+                    href={`/insights/category/${category.slug}`}
+                    className="font-medium text-accent-ink hover:underline"
+                  >
                     {category.label}
                   </Link>
                 ) : null}
                 <span>
-                  {copy.post.published} <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+                  {copy.post.published}{" "}
+                  <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
                 </span>
                 <span>
                   {post.readingMinutes} {copy.post.minRead}
@@ -147,9 +155,15 @@ export default async function PostPage({ params }: PageProps<"/insights/[slug]">
               </div>
             </aside>
 
-            <div id="article-body" className="col-span-4 md:col-span-8 lg:col-span-7 lg:col-start-5">
+            <div
+              id="article-body"
+              className="col-span-4 md:col-span-8 lg:col-span-7 lg:col-start-5"
+            >
               {post.richContent ? (
-                <RichContent content={post.richContent} fallbackText={post.contentText ?? post.excerpt} />
+                <RichContent
+                  content={post.richContent}
+                  fallbackText={post.contentText ?? post.excerpt}
+                />
               ) : (
                 <p>{post.contentText}</p>
               )}
@@ -199,7 +213,13 @@ export default async function PostPage({ params }: PageProps<"/insights/[slug]">
       </article>
 
       <Section tone="alt" labelledBy="related-title" spacing="compact">
-        <SectionHeader eyebrow={copy.hero.eyebrow} title={copy.post.related} id="related-title" size="sm" className="mb-10" />
+        <SectionHeader
+          eyebrow={copy.hero.eyebrow}
+          title={copy.post.related}
+          id="related-title"
+          size="sm"
+          className="mb-10"
+        />
         <Suspense fallback={<SkeletonGrid count={3} />}>
           <RelatedPosts post={post} />
         </Suspense>
@@ -219,8 +239,15 @@ export default async function PostPage({ params }: PageProps<"/insights/[slug]">
           mainEntityOfPage: url,
           url,
           ...(post.cover ? { image: [post.cover.src] } : {}),
-          author: { "@type": author.id === "dxtr-editorial" ? "Organization" : "Person", name: author.name },
-          publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: absoluteUrl("/icon.svg") } },
+          author: {
+            "@type": author.id === "dxtr-editorial" ? "Organization" : "Person",
+            name: author.name,
+          },
+          publisher: {
+            "@type": "Organization",
+            name: site.name,
+            logo: { "@type": "ImageObject", url: absoluteUrl("/icon.svg") },
+          },
         }}
       />
     </>

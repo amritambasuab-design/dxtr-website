@@ -92,3 +92,8 @@ export function ImageSlot({ label, ratio = "4/3", className, tone = "light" }: I
     </figure>
   );
 }
+
+/** True when a string contains a placeholder anywhere, e.g. "[DEMO ROLE] Talent Partner". */
+export function containsPlaceholder(value: string): boolean {
+  return /\[[A-Z][A-Z \-/0-9]*(:[^\]]*)?\]/.test(value);
+}

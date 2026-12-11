@@ -20,8 +20,7 @@ export const insightsCopy = {
     clear: "Clear search",
   },
   featured: "Featured",
-  results: (n: number, q: string) =>
-    `${n} ${n === 1 ? "article" : "articles"} matching “${q}”`,
+  results: (n: number, q: string) => `${n} ${n === 1 ? "article" : "articles"} matching “${q}”`,
   empty: {
     title: "No articles found",
     body: "Try a different keyword or browse all articles.",
