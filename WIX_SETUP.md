@@ -6,6 +6,11 @@ that, the DXTR team manages content from the Wix dashboard without touching code
 
 Until these steps are done, the site runs on clearly marked sample data.
 
+This is a **self-managed headless** setup: the website is hosted on Vercel, not by Wix.
+Wix-managed headless hosting cannot run this site; the README explains why
+([Hosting](README.md#hosting-why-vercel-not-wix-managed-hosting)). Nothing in the Wix
+editor's page designer affects the public website.
+
 > Menu names in the Wix dashboard change from time to time. Where a path below doesn't match
 > exactly, search the dashboard for the named item. Steps marked **(verify)** could not be
 > confirmed in the Wix documentation available when this guide was written.
@@ -194,7 +199,31 @@ Use `{ "scope": "cms" }` after CMS changes and `{ "scope": "all" }` for everythi
 
 Run the same request with curl or any HTTP client when an immediate refresh is needed.
 
-## 7. Checklist
+## 7. Values to hand over
+
+Enter these directly in the Vercel project's environment variables (Settings, then
+Environment Variables). Do not send secrets by email or chat; if they must be shared, use
+a password manager's secure sharing.
+
+| Variable                                              | From step          | Secret                                                        |
+| ----------------------------------------------------- | ------------------ | ------------------------------------------------------------- |
+| `WIX_CLIENT_ID`                                       | 2                  | No, but keep server-side                                      |
+| `WIX_API_KEY`                                         | 3                  | **Yes**                                                       |
+| `WIX_SITE_ID`                                         | 3                  | No                                                            |
+| `WIX_FORM_ID_CONTACT`, `_CONSULTATION`, `_NEWSLETTER` | 5                  | No                                                            |
+| `WIX_WEBHOOK_PUBLIC_KEY`                              | 6, option A        | No (public key)                                               |
+| `REVALIDATE_SECRET`                                   | 6, options B and C | **Yes**: a long random string, e.g. from a password generator |
+
+If a secret is ever exposed, revoke it in Wix (API key) or replace it in Vercel
+(`REVALIDATE_SECRET`) and redeploy.
+
+## 8. Check the connection
+
+After the variables are set and the site has been redeployed, open `/styleguide` on the
+deployed site and scroll to **Data layer**. It labels each data source `wix` (live) or
+`mock` (sample data) and shows any error message. The page is hidden from search engines.
+
+## 9. Checklist
 
 - [ ] Wix Blog, Wix Forms and CMS installed; Dev Mode on
 - [ ] Headless client created; `WIX_CLIENT_ID` set; production domain allowed

@@ -1,5 +1,10 @@
 # DXTR Solutions website: Wix Headless integration plan (Phase 1, for review)
 
+> **Historical record.** This is the Phase 1 research and plan, kept for reference. Where
+> the built site differs (for example, blog post bodies are client-rendered with a
+> plain-text server fallback, and headings get ids from the Ricos viewer in the browser),
+> the [README](README.md) describes the current behaviour.
+
 Researched 11 December 2026 against dev.wix.com (markdown versions of the pages) and https://www.wix.com/headless/skill.md.
 "Verified" means read in the current docs. "Inferred" means a reasonable reading that I will confirm against a live Wix site before relying on it.
 
