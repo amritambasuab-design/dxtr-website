@@ -1,5 +1,45 @@
 import type { NextConfig } from "next";
 
+const isDev = process.env.NODE_ENV === "development";
+
+/*
+ * Content Security Policy.
+ * A static policy (no nonces) keeps pages statically rendered and cacheable,
+ * which a nonce-based policy would rule out (Next.js docs: nonces require
+ * dynamic rendering of every page). The trade-off is 'unsafe-inline' for
+ * scripts, needed for Next.js's inline bootstrap scripts. Everything else is
+ * locked to this origin plus the named Wix and Google Analytics hosts.
+ */
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://static.wixstatic.com https://*.wixstatic.com https://www.googletagmanager.com https://*.google-analytics.com",
+  "media-src 'self' https://video.wixstatic.com https://static.wixstatic.com",
+  "font-src 'self'",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+  // Video embeds that Wix Blog authors can add to posts.
+  "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
+].join("; ");
+
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: csp },
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
+  },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+];
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -21,7 +61,10 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "video.wixstatic.com" },
     ],
   },
-  // Security headers and CSP are added in the layout-shell phase.
+
+  async headers() {
+    return [{ source: "/(.*)", headers: securityHeaders }];
+  },
 };
 
 export default nextConfig;

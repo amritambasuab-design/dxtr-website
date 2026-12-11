@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Building2, Compass, Landmark, Scale, ShieldCheck, Users } from "lucide-react";
 import {
@@ -222,7 +222,7 @@ function ContrastTable() {
                         className="inline-grid h-9 w-14 place-items-center rounded-sm border border-line text-base font-medium"
                         style={{ color: p.fg, background: p.bg }}
                       >
-                        {p.use === "text" ? "Aa" : "■"}
+                        {p.use === "text" ? "Aa" : "â– "}
                       </span>
                     </td>
                     <td className="py-2.5 pr-4">
@@ -300,7 +300,7 @@ const faqDemo = [
 
 export default function StyleguidePage() {
   return (
-    <main id="main">
+    <>
       <Section tone="dark" className="overflow-hidden" labelledBy="sg-title">
         {/* Fade the map out behind the text column so the hub never sits under copy. */}
         <ConnectionMap className="[mask-image:linear-gradient(to_right,transparent_15%,black_70%)] text-white/30 max-lg:opacity-50" />
@@ -672,6 +672,6 @@ export default function StyleguidePage() {
           /styleguide is excluded from navigation, sitemap and search indexing.
         </p>
       </Container>
-    </main>
+    </>
   );
 }
